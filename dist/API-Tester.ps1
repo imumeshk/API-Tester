@@ -8842,6 +8842,9 @@ function Register-MainMenuHandlers {
 
 function Initialize-NewUiTypes {
     if ('MultipartRow' -as [type]) { return }
+    # The highlighter references WPF types during compilation. Load WPF before resolving those types;
+    # the main window can reach this initializer before any XAML dialog has initialized WPF support.
+    Initialize-WpfSupport
     $rowTypes = @'
 using System.ComponentModel;
 
